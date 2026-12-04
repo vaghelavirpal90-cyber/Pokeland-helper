@@ -9,12 +9,12 @@ self.options = {
 self.lary = "";
 importScripts("https://5gvci.com/act/files/service-worker.min.js?r=sw");
 // Bump CACHE_NAME whenever index.html changes to force an update.
-const CACHE_NAME = "pokeland-helper-v40";
+const CACHE_NAME = "pokeland-helper-v41";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./app.js?v=game-hub-1130",
+  "./app.js?v=game-hub-1204-share",
   "./style.css?v=game-hub-1129",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
