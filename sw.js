@@ -1,5 +1,13 @@
 // Pokeland Helper — service worker
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+
+// Monetag service worker integration — keep this alongside OneSignal and PWA caching.
+self.options = {
+  "domain": "5gvci.com",
+  "zoneId": 12420412
+};
+self.lary = "";
+importScripts("https://5gvci.com/act/files/service-worker.min.js?r=sw");
 // Bump CACHE_NAME whenever index.html changes to force an update.
 const CACHE_NAME = "pokeland-helper-v39";
 const CORE_ASSETS = [
