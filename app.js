@@ -2991,3 +2991,55 @@ if ("serviceWorker" in navigator) {
   const pollBtn = document.getElementById("ghPollBtn");
   if (pollBtn) pollBtn.addEventListener("click", () => { if (typeof openCommunityPoll === "function") openCommunityPoll(); });
 })();
+
+
+// ── Universal native sharing for Pokeland Helper ───────────────────────────
+(function initUniversalShare() {
+  const button = document.getElementById("sharePokelandBtn");
+  const status = document.getElementById("sharePokelandStatus");
+  if (!button || !status) return;
+
+  const shareData = {
+    title: "Pokeland Helper",
+    text: "Check out Pokeland Helper — your companion for rotations, events, server timers, builds and guides.",
+    url: "https://pokeland-helper-3sm.pages.dev/"
+  };
+  const idleText = status.textContent;
+
+  async function copyShareLink() {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareData.url);
+      return;
+    }
+    const field = document.createElement("textarea");
+    field.value = shareData.url;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    if (!copied) throw new Error("Clipboard copy unavailable");
+  }
+
+  button.addEventListener("click", async function () {
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await copyShareLink();
+      status.textContent = "Link copied — share it anywhere";
+      window.setTimeout(function () {
+        status.textContent = idleText;
+      }, 2200);
+    } catch (error) {
+      window.prompt("Copy the Pokeland Helper link:", shareData.url);
+    }
+  });
+})();
